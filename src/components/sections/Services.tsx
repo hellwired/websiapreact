@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Calculator, FileText, BadgeCheck, ShieldCheck } from "lucide-react";
+import { Calculator, ShieldCheck } from "lucide-react";
 
 const services = [
     {
@@ -12,22 +12,6 @@ const services = [
     },
     {
         id: 2,
-        title: "Legajo Digital",
-        description: "Gestión centralizada y segura de la documentación y trayectoria laboral de cada empleado.",
-        icon: FileText,
-        color: "text-emerald-500",
-        bgColor: "bg-emerald-500/10",
-    },
-    {
-        id: 3,
-        title: "Certificaciones",
-        description: "Emisión ágil de certificados de servicios, haberes y otros documentos oficiales requeridos.",
-        icon: BadgeCheck,
-        color: "text-amber-500",
-        bgColor: "bg-amber-500/10",
-    },
-    {
-        id: 4,
         title: "Portal de Autoservicio",
         description: "Acceso seguro para empleados a su información personal y recibos.",
         icon: ShieldCheck,

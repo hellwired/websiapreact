@@ -1,4 +1,5 @@
 import { MapPin, Phone, Mail } from "lucide-react";
+import { CONFIG } from "../../config";
 
 export function Footer() {
     const currentYear = new Date().getFullYear();
@@ -22,17 +23,16 @@ export function Footer() {
                         </p>
                     </div>
 
-                    <div>
+                    <div className="min-w-0">
                         <h4 className="font-semibold text-slate-900 dark:text-white mb-4">Enlaces Rápidos</h4>
                         <ul className="space-y-2 text-sm text-slate-500 dark:text-slate-400">
                             <li><a href="#" className="hover:text-brand-primary dark:hover:text-brand-accent">Inicio</a></li>
                             <li><a href="#nosotros" className="hover:text-brand-primary dark:hover:text-brand-accent">Quiénes Somos</a></li>
                             <li><a href="#servicios" className="hover:text-brand-primary dark:hover:text-brand-accent">Servicios</a></li>
-                            <li><a href="#novedades" className="hover:text-brand-primary dark:hover:text-brand-accent">Novedades y Circulares</a></li>
                         </ul>
                     </div>
 
-                    <div>
+                    <div className="min-w-0">
                         <h4 className="font-semibold text-slate-900 dark:text-white mb-4">Contacto</h4>
                         <ul className="space-y-3 text-sm text-slate-500 dark:text-slate-400">
                             <li className="flex items-start gap-2">
@@ -41,11 +41,11 @@ export function Footer() {
                             </li>
                             <li className="flex items-center gap-2">
                                 <Phone className="h-4 w-4 text-brand-secondary" />
-                                <span>3764446434</span>
+                                <a href={`tel:${CONFIG.contactPhone}`} className="hover:text-brand-primary dark:hover:text-brand-accent transition-colors">{CONFIG.contactPhone.replace("+54", "0")}</a>
                             </li>
                             <li className="flex items-center gap-2">
-                                <Mail className="h-4 w-4 text-brand-secondary" />
-                                <span>contacto@siap.misiones.gob.ar</span>
+                                <Mail className="h-4 w-4 shrink-0 text-brand-secondary" />
+                                <a href={`mailto:${CONFIG.contactEmail}`} className="min-w-0 break-all hover:text-brand-primary dark:hover:text-brand-accent transition-colors">{CONFIG.contactEmail}</a>
                             </li>
                         </ul>
                     </div>

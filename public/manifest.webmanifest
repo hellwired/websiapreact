@@ -1,0 +1,21 @@
+{
+  "name": "SIAP Misiones",
+  "short_name": "SIAP",
+  "description": "Sistema Integrado de Administración de Personal - Gobierno de Misiones",
+  "start_url": "/React/websiapreact/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0A13F7",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-256x256.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    }
+  ]
+}

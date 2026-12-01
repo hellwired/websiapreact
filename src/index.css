@@ -2,13 +2,23 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-brand-blue: #0A5EF7;
-  --color-brand-primary: #0A13F7;
-  --color-brand-secondary: #4F0AF7;
-  --color-brand-accent: #0AA9F7;
-  --color-brand-purple: #956DAC;
+  --color-brand-primary:   #0F2C59;
+  --color-brand-secondary: #144A32;
+  --color-brand-accent:    #A84430;
 
   --font-sans: "Inter", "Roboto", system-ui, sans-serif;
+
+  --animate-shimmer: shimmer 1.5s infinite;
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+}
+
+html {
+  position: relative;
+  scroll-behavior: smooth;
 }
 
 @layer base {
@@ -18,9 +28,183 @@
 
   body {
     @apply bg-white text-slate-800 antialiased min-h-screen selection:bg-brand-primary selection:text-white;
+    overflow-x: clip;
   }
 
   .dark body {
     @apply bg-slate-900 text-slate-200 selection:bg-brand-secondary selection:text-white;
+  }
+
+  section[id] {
+    scroll-margin-top: 4rem;
+  }
+}
+
+@layer components {
+  .scroll-world-media {
+    object-position: var(--scene-position-mobile, 72% center);
+  }
+
+  .scroll-world-active .mobile-quick-access {
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(110%);
+  }
+}
+
+@media (min-width: 48rem) {
+  .scroll-world-media {
+    object-position: var(--scene-position-tablet, 68% center);
+  }
+}
+
+@media (min-width: 80rem) {
+  .scroll-world-media {
+    object-position: var(--scene-position-desktop, center);
+  }
+}
+
+@supports not (height: 100svh) {
+  .scroll-world-stage {
+    height: calc(100vh - 4rem);
+  }
+}
+
+@media (max-width: 47.999rem) {
+  .scroll-world-copy {
+    padding-bottom: max(2rem, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 22.5rem) {
+  .scroll-world-copy {
+    padding-right: 3.75rem;
+    padding-left: 1rem;
+  }
+
+  .scroll-world-title {
+    font-size: clamp(1.65rem, 8.5vw, 1.9rem);
+  }
+
+  .scroll-world-description {
+    font-size: 0.8125rem;
+  }
+
+  .scroll-world-actions {
+    gap: 0.5rem;
+  }
+
+  .scroll-world-action {
+    padding-inline: 1rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (orientation: portrait) and (max-height: 40rem) {
+  .scroll-world-copy {
+    padding-top: 5rem;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .scroll-world-eyebrow {
+    margin-bottom: 0.4rem;
+  }
+
+  .scroll-world-title {
+    font-size: clamp(1.65rem, 8vw, 2rem);
+  }
+
+  .scroll-world-description {
+    margin-top: 0.65rem;
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .scroll-world-actions {
+    margin-top: 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .scroll-world-action,
+  .scroll-world-restart {
+    min-height: 2.5rem;
+    padding-block: 0.5rem;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 35rem) {
+  .scroll-world-copy {
+    inset: 0 auto 0 0;
+    width: min(68vw, 42rem);
+    min-height: 0;
+    align-items: center;
+    padding: 0.5rem 4.75rem 0.5rem max(1.25rem, env(safe-area-inset-left));
+  }
+
+  .scroll-world-copy-inner {
+    max-width: 38rem;
+  }
+
+  .scroll-world-eyebrow {
+    margin-bottom: 0.35rem;
+    font-size: 0.6rem;
+  }
+
+  .scroll-world-title {
+    max-width: 18ch;
+    font-size: clamp(1.5rem, 4.5vw, 2.75rem);
+  }
+
+  .scroll-world-description {
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+
+  .scroll-world-facts,
+  .scroll-world-tags {
+    display: none;
+  }
+
+  .scroll-world-actions {
+    margin-top: 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .scroll-world-action,
+  .scroll-world-restart {
+    min-height: 2.5rem;
+    padding-block: 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .scroll-world-brand,
+  .scroll-world-counter {
+    top: 0.5rem;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 26.25rem) {
+  .scroll-world-description {
+    display: none;
+  }
+
+  .scroll-world-title {
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

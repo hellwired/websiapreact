@@ -1,13 +1,96 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>siapwebreact</title>
+    <title>SIAP Misiones - Sistema Integrado de Administración de Personal</title>
+    <meta name="description" content="Sistema Integrado de Administración de Personal del Gobierno de la Provincia de Misiones. Liquidación de haberes, legajos digitales y portal de autoservicio para empleados públicos." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://siap.misiones.gob.ar/" />
+
+    <meta property="og:title" content="SIAP Misiones - Sistema Integrado de Administración de Personal" />
+    <meta property="og:description" content="Gestión eficiente de recursos humanos y liquidación de haberes para la administración pública provincial de Misiones." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://siap.misiones.gob.ar/" />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:locale" content="es_AR" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SIAP Misiones" />
+    <meta name="twitter:description" content="Sistema Integrado de Administración de Personal del Gobierno de la Provincia de Misiones." />
+
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/favicon-192x192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      href="%BASE_URL%scroll-world/chapter-1-1672.avif"
+      imagesrcset="%BASE_URL%scroll-world/chapter-1-768.avif 768w, %BASE_URL%scroll-world/chapter-1-1280.avif 1280w, %BASE_URL%scroll-world/chapter-1-1672.avif 1672w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "GovernmentOrganization",
+      "name": "SIAP Misiones",
+      "alternateName": "Sistema Integrado de Administración de Personal",
+      "url": "https://siap.misiones.gob.ar/",
+      "logo": "https://siap.misiones.gob.ar/logo.png",
+      "areaServed": {
+        "@type": "Province",
+        "name": "Misiones",
+        "addressCountry": "AR"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+54-376-4446534",
+        "email": "contacto@siap.misiones.gob.ar",
+        "contactType": "customer service",
+        "availableLanguage": "Spanish"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cómo accedo a mis recibos de sueldo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Puede acceder a sus recibos de sueldo a través del Portal de Recibos haciendo clic en 'Ver Mis Recibos' o 'Acceso a Mis Recibos' en el menú superior. Necesitará su usuario y contraseña proporcionados por el SIAP."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo me registro en el portal SIAP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Para registrarse en el portal de autogestión del SIAP, debe dirigirse a la oficina del SIAP con su documento de identidad. El personal le proporcionará las credenciales de acceso necesarias."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuál es el horario de atención del SIAP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El SIAP atiende de Lunes a Viernes de 07:00 a 13:00 hs, en días hábiles administrativos. Nuestra oficina está ubicada en Sarmiento 1835, Posadas, Misiones."
+          }
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script defer data-domain="siap.misiones.gob.ar" src="https://plausible.io/js/script.js"></script>
   </body>
 </html>

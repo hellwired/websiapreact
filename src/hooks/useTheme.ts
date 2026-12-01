@@ -2,10 +2,15 @@ import { useEffect, useState } from "react";
 
 type Theme = "dark" | "light" | "system";
 
+function getStoredTheme(): Theme {
+    const storedTheme = localStorage.getItem("theme");
+    return storedTheme === "dark" || storedTheme === "light" || storedTheme === "system"
+        ? storedTheme
+        : "light";
+}
+
 export function useTheme() {
-    const [theme, setTheme] = useState<Theme>(
-        () => (localStorage.getItem("theme") as Theme) || "system"
-    );
+    const [theme, setTheme] = useState<Theme>(getStoredTheme);
 
     useEffect(() => {
         const root = window.document.documentElement;
